@@ -262,6 +262,33 @@ function convert_channel(net_code::AbstractString, sta_code::AbstractString, cha
                     println(out_io, line)
                 end
             end
+        elseif stage_type == "FIRResponseStage"
+            box_text = string("FIR Response,  ", sta_code, " ch ", channel.code)
+            println(out_io, format_box(box_text))
+            
+            println(out_io, format_line("B061F03", "Stage sequence number", stage_num))
+            println(out_io, format_line("B061F04", "Response Name", stage.name))
+            
+            sym_map = Dict("NONE" => "A", "ODD" => "B", "EVEN" => "C")
+            sym_code = get(sym_map, uppercase(stage.symmetry), "A")
+            println(out_io, format_line("B061F05", "Symmetry Code", sym_code))
+            
+            in_units = get_units(stage.input_units)
+            println(out_io, format_line("B061F06", "Response in units lookup", in_units))
+            
+            out_units = get_units(stage.output_units)
+            println(out_io, format_line("B061F07", "Response out units lookup", out_units))
+            
+            num_coeffs = length(stage.coefficients)
+            println(out_io, format_line("B061F08", "Number of Coefficients", num_coeffs))
+            
+            if num_coeffs > 0
+                println(out_io, "#              i  FIR Coefficient")
+                for (c_idx, coeff) in enumerate(stage.coefficients)
+                    line = @sprintf("%-7s%6d  %+12.5E", "B061F09", c_idx - 1, coeff)
+                    println(out_io, line)
+                end
+            end
         end
         
         # 2c. Decimation Block (if decimation info exists)
