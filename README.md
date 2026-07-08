@@ -2,7 +2,7 @@
 
 A high-fidelity **FDSN StationXML to Legacy SEED RESP** metadata converter implemented in Julia. 
 
-This tool uses Python's `obspy` library via `PyCall` to parse modern StationXML files and converts them into legacy line-oriented ASCII `RESP` files, matching SEED blockette specifications (Blockettes 50, 52, 53, 54, 57, and 58) with character-for-character spacing and precision alignment.
+This tool uses Python's `obspy` library via `PyCall` to parse modern StationXML files and converts them into legacy line-oriented ASCII `RESP` files, matching SEED blockette specifications (Blockettes 50, 52, 53, 54, 57, 58, and 61) with character-for-character spacing and precision alignment.
 
 ---
 
@@ -14,9 +14,10 @@ This tool uses Python's `obspy` library via `PyCall` to parse modern StationXML 
 - **Comprehensive Stage Mapping**:
   - **Blockette 50/52**: Station, Network, Location, Channel, Start/End Dates.
   - **Blockette 53**: Poles and Zeros (handles empty pass-through stages and multiple zeros/poles).
-  - **Blockette 54**: FIR/IIR Coefficients (taps).
+  - **Blockette 54**: Coefficients stages (numerator and denominator).
   - **Blockette 57**: Decimation blocks (input rate, factor, offset, delay, correction).
   - **Blockette 58**: Stage gains and overall instrument sensitivity (Stage 0).
+  - **Blockette 61**: FIR Response stages (coefficients and symmetry mapping).
 - **End Date Thresholding**: Automatically translates standard active channel end dates stamped with the year `2599` to `"No Ending Time"`.
 - **Batch Processing**: Supports batch conversion of a folder of StationXML files, generating a separate channel-specific `.resp` file for each component (e.g. `1E.MONTF.HHZ.resp`, `1E.MONTF.HHN.resp`).
 
